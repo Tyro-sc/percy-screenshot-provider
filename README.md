@@ -112,7 +112,7 @@ WebBundle.init(webDriver) {
 | `enableJavaScript` | `boolean` | Enables JavaScript execution in the Percy rendering environment. |
 | `percyCSS` | `String` | Custom CSS applied only in Percy snapshots. |
 
-### 3. Configure with `Tyro.configure` or `Config`
+### 3. Configure with `Tyro.configure` or `Tyro.config()`
 
 If you configure Tyro manually without `WebBundle.init`, set `screenshotProvider` inside `Tyro.configure`:
 
@@ -131,14 +131,14 @@ Tyro.configure {
 }
 ```
 
-You can also assign it directly via `Config.screenshotProvider` (e.g., in a JUnit `@BeforeEach` hook):
+You can also assign it directly on the active configuration via `Tyro.config()` (e.g., in a JUnit `@BeforeEach` hook):
 
 ```groovy
 import io.percy.selenium.Percy
-import sc.tyro.core.Config
+import sc.tyro.core.Tyro
 import sc.tyro.provider.PercyProvider
 
-Config.screenshotProvider = new PercyProvider(new Percy(webDriver))
+Tyro.config().screenshotProvider = new PercyProvider(new Percy(webDriver))
 ```
 
 Or temporarily override the screenshot provider for a single block using `Tyro.withConfig`:
